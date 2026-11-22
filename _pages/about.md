@@ -134,9 +134,11 @@ Secondary Supervisor: [Prof. Kun Zhang](https://www.andrew.cmu.edu/user/kunz1/)
 </script>
 {% endif %}
 
+{% comment %}
 # 🛠 Open Source Tools
 - **MEAP** (**Lead**)  
   [GitHub](https://github.com/JiahaoZhang-Public/MEAP) | [TestPyPI](https://test.pypi.org/project/meap/)
+{% endcomment %}
 
 # 🎖 Honors and Awards
 - *2026.02*, MBZUAI Conference Travel Grant.
