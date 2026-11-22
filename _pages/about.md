@@ -71,11 +71,14 @@ Secondary Supervisor: [Prof. Kun Zhang](https://www.andrew.cmu.edu/user/kunz1/)
 
 *Author mark: `†` indicates co-first authors.*
 
+{% assign visible_projects = site.data.projects | where_exp: "project", "project.published != false" %}
+{% if visible_projects.size > 0 %}
+
 # 🚀 Projects
 
 <div class="project-carousel" data-project-carousel>
   <div class="project-carousel__viewport">
-    {% for project in site.data.projects %}
+    {% for project in visible_projects %}
     <div class="project-carousel__slide{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}">
       {% include project_item.html project=project %}
     </div>
@@ -83,11 +86,11 @@ Secondary Supervisor: [Prof. Kun Zhang](https://www.andrew.cmu.edu/user/kunz1/)
   </div>
   <div class="project-carousel__nav">
     <button type="button" class="project-carousel__btn" data-direction="prev" aria-label="Previous project">← Prev</button>
-    <span class="project-carousel__counter" data-counter>1 / {{ site.data.projects.size }}</span>
+    <span class="project-carousel__counter" data-counter>1 / {{ visible_projects.size }}</span>
     <button type="button" class="project-carousel__btn" data-direction="next" aria-label="Next project">Next →</button>
   </div>
   <div class="project-carousel__dots" data-dots>
-    {% for project in site.data.projects %}
+    {% for project in visible_projects %}
     <button type="button" class="project-carousel__dot{% if forloop.first %} is-active{% endif %}" data-dot-index="{{ forloop.index0 }}" aria-label="Go to project {{ forloop.index }}"></button>
     {% endfor %}
   </div>
@@ -129,6 +132,7 @@ Secondary Supervisor: [Prof. Kun Zhang](https://www.andrew.cmu.edu/user/kunz1/)
   });
 })();
 </script>
+{% endif %}
 
 # 🛠 Open Source Tools
 - **MEAP** (**Lead**)  

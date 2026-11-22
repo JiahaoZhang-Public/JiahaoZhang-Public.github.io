@@ -5,7 +5,11 @@
         <button><div class="navicon"></div></button>
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="/">Homepage</a></li>
+          {% assign visible_projects = site.data.projects | where_exp: "project", "project.published != false" %}
           {% for link in site.data.navigation.main %}
+            {% if link.url == "/#-projects" and visible_projects.size == 0 %}
+              {% continue %}
+            {% endif %}
             <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
           {% endfor %}
         </ul>

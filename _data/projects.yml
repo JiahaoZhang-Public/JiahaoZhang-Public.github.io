@@ -1,4 +1,5 @@
 - title: "ComputeDeck"
+  published: false
   role: "lead"
   period: "2026-present"
   category: "Research Tools"
@@ -15,6 +16,7 @@
   code: "https://github.com/JiahaoZhang-Public/computedeck"
 
 - title: "AgentReviewers"
+  published: false
   role: "lead"
   period: "2026-present"
   category: "Agentic AI"
@@ -30,6 +32,7 @@
   web: "https://agentreviewers.com/"
 
 - title: "Agent Kernel"
+  published: false
   role: "lead"
   period: "2026-present"
   category: "Agentic AI"
@@ -46,6 +49,7 @@
   code: "https://github.com/JiahaoZhang-Public/agent-kernel"
 
 - title: "GlobalBrine-LithiumModel"
+  published: false
   role: "lead"
   period: "2025.12-present"
   category: "AI4Sci"
