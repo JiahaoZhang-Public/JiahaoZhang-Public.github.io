@@ -21,6 +21,8 @@ I am **Jiahao Zhang (张家豪)**, a PhD student in the Machine Learning Departm
 
 **Research Interests.** Machine Learning, Large Language Models & Foundation Models, Interpretable AI & Alignment, Mechanistic Interpretability, Foundation Models for Life Sciences.
 
+**Platform.** [ISD (Interpretability for Scientific Discovery)](https://pa-interp.github.io/isd/), our lab's open research platform for finding out what AI models learn from scientific data.
+
 PhD Supervisor: [Prof. Lijie Hu](https://lijie-hu.github.io/)  
 Secondary Supervisor: [Prof. Kun Zhang](https://www.andrew.cmu.edu/user/kunz1/)
 
