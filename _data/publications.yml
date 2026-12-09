@@ -1,5 +1,5 @@
 - title: "Bayesian Gated Non-Negative Contrastive Learning"
-  selected_order: 3
+  selected_order: 4
   status: "published"
   topic: "XAI"
   venue: "ICML"
@@ -22,7 +22,7 @@
   abstract: "Accepted to the Forty-Third International Conference on Machine Learning (ICML 2026). A Bayesian gated non-negative contrastive learning framework that improves the interpretability and reliability of learned representations."
 
 - title: "Controlling Repetition in Protein Language Models"
-  selected_order: 2
+  selected_order: 3
   status: "published"
   topic: "AI4Sci"
   venue: "ICLR"
@@ -118,7 +118,7 @@
   abstract: "Supervised fine-tuning (SFT) data selection is commonly formulated as instance ranking: score each example and retain a top-k subset. However, effective SFT training subsets are often produced through ordered curation recipes, where filtering, mixing, and deduplication operators jointly shape the final data distribution. We formulate this problem as fixed-pool data recipe search: given a raw instruction pool and a library of grounded operators, the goal is to discover an executable recipe that constructs a high-quality selected subset under a limited budget of full SFT evaluations, without generating, rewriting, or augmenting training samples. We introduce AutoSelection, a two-layer solver that decouples fixed-pool materialization based on cached task-, data-, and model-side signals from expensive full evaluation, using warmup probes, realized subset states, local recipe edits, Gaussian-process-assisted ranking, and stagnation-triggered reseeding. Experiments on a 90K instruction pool show that AutoSelection achieves the strongest in-distribution reasoning average across three base models, outperforming full-data training, random recipe search, random top-k, and single-operator selectors."
 
 - title: "Decomposing and Steering Diffusion Transformers with Sparse Autoencoders"
-  selected_order: 1
+  selected_order: 2
   status: "preprint"
   topic: "XAI"
   year: 2026
@@ -179,3 +179,49 @@
     - name: "Youcheng Sun"
     - name: "Lijie Hu"
   abstract: "How do agentic LLMs decide whether to call a tool? Controlled prompt pairs isolate the effect of a single request verb, revealing a compact tool-call direction that is causally necessary and sufficient for the decision. Mechanistic analysis shows that the prompt scaffold establishes tool calling as the default, while analysis verbs activate features that suppress it. This mechanism generalizes across model scales and families."
+
+- title: "RiboLoop: A parameter-efficient and interpretable RNA foundation Model"
+  selected_order: 1
+  status: "preprint"
+  topics:
+    - "AI4Sci"
+    - "XAI"
+  year: 2026
+  main_link: "https://arxiv.org/abs/2612.12434"
+  pdf: "https://arxiv.org/pdf/2612.12434"
+  arxiv: "https://arxiv.org/abs/2612.12434"
+  code: "https://github.com/mbzuai-pai/RiboLoop"
+  project: "https://pa-interp.github.io/riboloop/"
+  image: "images/projects/riboloop-cover.png"
+  image_fit: "contain"
+  max_authors: 12
+  self_author: "Jiahao Zhang"
+  keywords: "RNA Foundation Models, Looped Transformers, Parameter Efficiency, Sparse Autoencoders, Interpretability"
+  authors:
+    - name: "Jiahao Zhang"
+      co_first_author: true
+    - name: "Shiyu Jiang"
+      co_first_author: true
+    - name: "Xinyue Xu"
+    - name: "Jiayuan Ding"
+    - name: "Hao Wang"
+    - name: "Mohsen Guizani"
+    - name: "Fakhreddine (Fakhri) Karray"
+    - name: "Le Song"
+    - name: "Chenglong Li"
+    - name: "Adrian Weller"
+    - name: "Yanjun Li"
+      corresponding_author: true
+    - name: "Lijie Hu"
+      corresponding_author: true
+  bibtex: |
+    @misc{zhang2026riboloop,
+      title={RiboLoop: A parameter-efficient and interpretable RNA foundation Model},
+      author={Jiahao Zhang and Shiyu Jiang and Xinyue Xu and Jiayuan Ding and Hao Wang and Mohsen Guizani and Fakhreddine Karray and Le Song and Chenglong Li and Adrian Weller and Yanjun Li and Lijie Hu},
+      year={2026},
+      eprint={2612.12434},
+      archivePrefix={arXiv},
+      primaryClass={q-bio.BM},
+      url={https://arxiv.org/abs/2612.12434},
+    }
+  abstract: "RNA language models learn from unlabeled sequences to predict RNA structure, interactions, and function. However, how these different types of biological information emerge during computation remains unclear. Here, we introduce RiboLoop, a family of RNA foundation models that repeatedly apply shared Transformer layers, enabling greater computational depth without additional parameters while allowing representations traceable across successive loops. Across 31 non-coding RNA assays, RiboLoop models ranked first and second overall in zero-shot prediction of mutation effects on RNA activity. The top-ranked RiboLoop model outperformed Evo 2 (40B) using approximately 1/260 as many parameters while maintaining high inference throughput. With identical small predictors trained on each model's frozen representations, RiboLoop predicted secondary structure best on three of four standard test sets, and led in protein-binding prediction (22 data sets), non-coding RNA classification, and splicing-event prediction. Beyond performance, sparse autoencoder analyses identified features associated with RNA function, structure, and molecular interactions. Tracing representations across loops further revealed distinct computational trajectories: RNA function predictions approached final performance within the first few loops, whereas secondary structure predictions improved more gradually. Results establish that RiboLoop is parameter-efficient for RNA property prediction and for investigating how functional and structural information emerges through iterative computation, with potential in drug discovery and therapeutic design."

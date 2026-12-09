@@ -1,3 +1,19 @@
+- title: "RiboLoop"
+  role: "lead"
+  period: "2026-present"
+  category: "AI4Sci"
+  topic: "RNA Foundation Models"
+  status: "active"
+  summary: "A family of parameter-efficient, interpretable RNA foundation models that apply the same Transformer layers in loops. The paper, code, models, datasets and a demo are public."
+  tags:
+    - "AI4Sci"
+    - "RNA"
+    - "Foundation Models"
+    - "Interpretability"
+  cover: "images/projects/riboloop-cover.png"
+  web: "https://pa-interp.github.io/riboloop/"
+  code: "https://github.com/mbzuai-pai/RiboLoop"
+
 - title: "ComputeDeck"
   published: false
   role: "lead"

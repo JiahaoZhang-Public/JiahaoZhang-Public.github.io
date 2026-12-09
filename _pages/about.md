@@ -28,6 +28,7 @@ Secondary Supervisor: [Prof. Kun Zhang](https://www.andrew.cmu.edu/user/kunz1/)
 
 
 # 🔥 News
+- *2026.12*: &nbsp;📝 Our new preprint **RiboLoop: A parameter-efficient and interpretable RNA foundation Model** is now available, with the code, models, datasets and a demo. [[arXiv]](https://arxiv.org/abs/2612.12434) [[project]](https://pa-interp.github.io/riboloop/) [[demo]](https://riboloop-demo.hf.space) [[code]](https://github.com/mbzuai-pai/RiboLoop)
 - *2026.11*: &nbsp;🎉 Our paper **Solar-driven evapofiltration enables co-production of lithium and freshwater from extreme brines** is now published in **Water Research**. [[paper]](https://www.sciencedirect.com/science/article/abs/pii/S0043135426020105)
 - *2026.10*: &nbsp;📝 Our new preprint **Decomposing and Steering Diffusion Transformers with Sparse Autoencoders** (D-Scope) is now available. Try the interactive demo to explore and steer diffusion transformer features. [[arXiv]](https://arxiv.org/abs/2609.39625) [[demo]](https://jiahaozhang-public.github.io/d-scope/)
 - *2026.10*: &nbsp;🎉 Our paper **How Do Agentic LLMs Decide to Call Tools? A Scaffold Default Controlled by Suppression** was accepted to **NeurIPS 2026**. [[arXiv]](https://arxiv.org/abs/2610.09624) [[code]](https://github.com/XijieGo/MI4ToolCalling)
