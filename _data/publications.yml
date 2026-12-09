@@ -192,6 +192,8 @@
   arxiv: "https://arxiv.org/abs/2612.12434"
   code: "https://github.com/mbzuai-pai/RiboLoop"
   project: "https://pa-interp.github.io/riboloop/"
+  models: "https://huggingface.co/mbzuai-pai-lab"
+  demo: "https://riboloop-demo.hf.space"
   image: "images/projects/riboloop-cover.png"
   image_fit: "contain"
   max_authors: 12

@@ -1,0 +1,14 @@
+# The groups of the Publications section, in the order shown.
+# A paper is listed once, under its first topic (`topics` or `topic` in publications.yml).
+# Inside a group: papers with `selected_order` first, in that order, then the others, the file's later entries first.
+# A group without papers is not shown. A paper whose first topic is not a key here goes to "other".
+- key: "ai4sci"
+  title: "AI for Science"
+- key: "xai"
+  title: "Interpretable AI (XAI)"
+- key: "agentic ai"
+  title: "Agentic AI"
+- key: "llm"
+  title: "Large Language Models"
+- key: "other"
+  title: "Other"

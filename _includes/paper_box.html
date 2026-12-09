@@ -1,0 +1,39 @@
+{% comment %}
+  One paper: its cover with a venue label, the title as a link, the authors with the venue, and link buttons.
+  Marks: a dagger for co-first authors, an asterisk for corresponding authors; your own name is bold.
+{% endcomment %}
+{% assign paper = include.paper %}
+{% assign status_key = paper.status | downcase %}
+{% assign self_name = paper.self_author | default: site.author.name %}
+{% assign title_href = paper.main_link | default: paper.pdf | default: paper.arxiv %}
+{% assign card_id = paper.title | slugify %}
+{% if status_key == "published" %}
+  {% capture badge %}{{ paper.venue }}{% if paper.year %} {{ paper.year }}{% endif %}{% endcapture %}
+  {% capture venue_line %}<em>{{ paper.venue }}</em>{% if paper.year %}, {{ paper.year }}{% endif %}.{% if paper.venue_note %} ({{ paper.venue_note }}){% endif %}{% endcapture %}
+{% elsif status_key == "preprint" %}
+  {% assign badge = "arXiv" %}
+  {% capture venue_line %}<em>arXiv</em>{% if paper.year %}, {{ paper.year }}{% endif %}.{% endcapture %}
+{% elsif status_key == "under_review" %}
+  {% assign badge = "Under review" %}
+  {% capture venue_line %}{% if paper.target_venue %}Under review at <em>{{ paper.target_venue }}</em>{% else %}Under review{% endif %}{% if paper.year %}, {{ paper.year }}{% endif %}.{% endcapture %}
+{% else %}
+  {% assign badge = "Manuscript" %}
+  {% capture venue_line %}Manuscript{% if paper.year %}, {{ paper.year }}{% endif %}.{% endcapture %}
+{% endif %}
+{% capture author_line %}{% for a in paper.authors %}{% unless forloop.first %}, {% endunless %}{% if a.name == self_name %}<strong>{{ a.name }}</strong>{% else %}{{ a.name }}{% endif %}{% if a.co_first_author %}&nbsp;†{% endif %}{% if a.corresponding_author %}&nbsp;*{% endif %}{% endfor %}{% endcapture %}
+<div class="paper-box"><div class="paper-box-image"><div><div class="badge">{{ badge | strip }}</div><img src="{{ paper.image | default: 'images/500x300.png' | relative_url }}" alt="{{ paper.title }} cover" width="75%" loading="lazy" /></div></div>
+<div class="paper-box-text">
+<p class="paper-title">{% if title_href %}<a href="{{ title_href }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</p>
+<p class="paper-authors">{{ author_line | strip }}. {{ venue_line | strip }}</p>
+<div class="paper-link-buttons">
+{% if paper.project %}<a href="{{ paper.project }}">Project page</a>{% endif %}
+{% if paper.code %}{% if paper.code contains "github.com/" %}{% assign repo = paper.code | split: "github.com/" | last | remove: ".git" %}<a class="star-badge" href="{{ paper.code }}"><img src="https://img.shields.io/github/stars/{{ repo }}?style=social&amp;label=Code+Stars" alt="Code" height="20" loading="lazy" /></a>{% else %}<a href="{{ paper.code }}">Code</a>{% endif %}{% endif %}
+{% if paper.models %}<a href="{{ paper.models }}">Models</a>{% endif %}
+{% if paper.demo %}<a href="{{ paper.demo }}">Demo</a>{% endif %}
+{% if paper.arxiv and paper.arxiv != title_href %}<a href="{{ paper.arxiv }}">arXiv</a>{% endif %}
+{% if paper.slides %}<a href="{{ paper.slides }}">Slides</a>{% endif %}
+{% if paper.bibtex %}<button type="button" class="js-copy-bibtex" data-bibtex-id="bibtex-{{ card_id }}">BibTeX</button>{% endif %}
+</div>
+{% if paper.bibtex %}<pre id="bibtex-{{ card_id }}" hidden>{{ paper.bibtex }}</pre>{% endif %}
+</div>
+</div>

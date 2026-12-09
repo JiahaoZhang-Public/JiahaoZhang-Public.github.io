@@ -39,37 +39,41 @@ Secondary Supervisor: [Prof. Kun Zhang](https://www.andrew.cmu.edu/user/kunz1/)
 
 <span class="anchor" id="-publications"></span>
 
-# 📝 Selected Publications
+# 📝 Publications
 
-{% assign selected_papers = site.data.publications | where_exp: "paper", "paper.selected_order != nil" | sort: "selected_order" %}
-{% for paper in selected_papers %}
-{% include publication_item.html paper=paper %}
-{% endfor %}
+<p><button id="toggleAllBtn" type="button" class="pub-toggle-all">Click to Close All</button></p>
 
-## All Publications
-
-<p class="publications-note">A compact list of all papers. Select a title to expand its details.</p>
-
-{% assign publications_sorted = site.data.publications | sort: "year" | reverse %}
-{% assign publication_statuses = "published|preprint|under_review" | split: "|" %}
-{% for status in publication_statuses %}
-{% assign papers = publications_sorted | where: "status", status %}
-{% if papers.size > 0 %}
-{% case status %}
-{% when "published" %}
-### Published
-{% when "preprint" %}
-### Preprint
-{% when "under_review" %}
-### Under review
-{% endcase %}
-{% for paper in papers %}
-{% include publication_item.html paper=paper compact=true %}
-{% endfor %}
+{% assign papers_selected = site.data.publications | where_exp: "paper", "paper.selected_order != nil" | sort: "selected_order" %}
+{% assign papers_rest = site.data.publications | reverse | where_exp: "paper", "paper.selected_order == nil" %}
+{% assign papers_ordered = papers_selected | concat: papers_rest %}
+{% assign group_keys = site.data.publication_topics | map: "key" | join: "|" | prepend: "|" | append: "|" %}
+{% for group in site.data.publication_topics %}
+{% capture group_html %}{% for paper in papers_ordered %}{% if paper.topics %}{% assign primary = paper.topics | first %}{% else %}{% assign primary = paper.topic %}{% endif %}{% assign primary_key = primary | default: "other" | downcase | strip | replace: "-", " " %}{% capture needle %}|{{ primary_key }}|{% endcapture %}{% unless group_keys contains needle %}{% assign primary_key = "other" %}{% endunless %}{% if primary_key == group.key %}{% include paper_box.html paper=paper %}{% endif %}{% endfor %}{% endcapture %}
+{% assign group_text = group_html | strip %}
+{% if group_text != "" %}
+<details open data-publications>
+<summary><span class="pub-group-title">{{ group.title }}</span></summary>
+{{ group_html }}
+</details>
 {% endif %}
 {% endfor %}
 
-*Author mark: `†` indicates co-first authors.*
+<p class="publications-note">† Equal contribution. * Corresponding author.</p>
+
+<script>
+(function () {
+  var btn = document.getElementById('toggleAllBtn');
+  if (!btn) return;
+  var groups = function () { return Array.prototype.slice.call(document.querySelectorAll('details[data-publications]')); };
+  var label = function () { btn.textContent = groups().every(function (d) { return d.open; }) ? 'Click to Close All' : 'Click to Open All'; };
+  btn.addEventListener('click', function () {
+    var allOpen = groups().every(function (d) { return d.open; });
+    groups().forEach(function (d) { d.open = !allOpen; });
+    label();
+  });
+  groups().forEach(function (d) { d.addEventListener('toggle', label); });
+})();
+</script>
 
 {% assign visible_projects = site.data.projects | where_exp: "project", "project.published != false" %}
 {% if visible_projects.size > 0 %}

@@ -26,42 +26,24 @@ This repo keeps the original Jekyll base, but restructures homepage content into
 ### Current behavior
 
 - Data file: `_data/publications.yml`
-- Renderer include: `_includes/publication_item.html`
+- Groups: `_data/publication_topics.yml` (topic key, title shown, order)
+- Renderer include: `_includes/paper_box.html`
 - Homepage orchestration: `_pages/about.md`
 - Grouping/order:
-  - `Published`
-  - `Under review`
-  - `Manuscript`
-  - Grouped after sorting by `year` descending.
+  - One group per topic; each group opens and closes, and one button opens or closes all.
+  - A paper is listed once, under its first topic.
+  - Inside a group: papers with `selected_order` first, then the others, the file's later entries first.
 
-### Publication card logic
+### Paper entry
 
-- Fixed information hierarchy:
-  1. Title (clickable)
-  2. Badges (status + topic + optional role)
-  3. Venue/year line
-  4. Author line
-  5. Links (fixed order)
-  6. Keywords
-- Status normalization:
-  - `Published`
-  - `Under review`
-  - `Manuscript`
-- Topic normalization:
-  - `XAI`
-  - `AI4Sci`
+- Cover on the left with a venue label on its corner (`ICLR 2026`, `arXiv`, `Under review`).
+- Title, linked to `main_link` (else `pdf`, else `arxiv`).
+- One line with every author and the venue. Own name in bold.
 - Author marks:
-  - `*` single first author
-  - `†` co-first author
-  - `✉` corresponding author
-- Author truncation:
-  - Default max: `8`
-  - Preserve first/co-first, corresponding, and self before filling remaining slots.
-- Interaction:
-  - Cover click expands abstract (`details/summary`).
-  - BibTeX button supports one-click copy via `assets/js/publications.js`.
-- Styling:
-  - Card layout, badge styles, and cover behavior in `assets/css/main.scss`.
+  - `†` equal contribution
+  - `*` corresponding author
+- Link buttons, in this order, each shown only when the paper has it: `project`, `code` (a GitHub repository shows its star count), `models`, `demo`, `arxiv`, `slides`, `bibtex` (one-click copy via `assets/js/publications.js`).
+- Styling: `.paper-box`, `.badge` and `.paper-link-buttons` in `assets/css/main.scss`.
 
 ## Projects: Original vs Current
 
@@ -119,7 +101,7 @@ Key assets/links were switched to `| relative_url` in:
 - `_includes/scripts.html`
 - `_includes/masthead.html`
 - `_includes/author-profile.html`
-- `_includes/publication_item.html`
+- `_includes/paper_box.html`
 - `_includes/project_item.html`
 
 This avoids local/online path mismatches (common issue on project pages where CSS/JS/images load locally but fail after push).
